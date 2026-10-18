@@ -5,7 +5,7 @@ follow across every machine and every project, not just one repo.
 
 ## What's here
 
-- `skills/` — 8 user-level skills (mirrors `~/.claude/skills/`). Claude Code
+- `skills/` — user-level skills (mirrors `~/.claude/skills/`). Claude Code
   checks every skill's description before acting; these fire when a prompt or
   file matches their territory (UI copy, production reliability, architecture,
   database, CI/CD, QA, frontend engineering, performance).

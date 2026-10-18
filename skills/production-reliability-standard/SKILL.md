@@ -17,6 +17,8 @@ For any production-facing feature in any project, apply beyond `ui-copy-gate`:
 - [ ] Secrets (service_role keys, SMS/API tokens, etc.) never ship in the client bundle — confined to server/Edge Function env vars, verified against .gitignore
 - [ ] Internal/cron/service-to-service endpoints require their own static secret header (e.g. `x-dispatch-secret` pattern), separate from the publishable anon key
 - [ ] Session cookies/tokens set httpOnly, secure, sameSite; token expiry + refresh handled, not indefinite sessions
+- [ ] User gets a warning before auto-logout (e.g. "signed out in 1 minute, stay signed in?") — not a silent kick to a session-ended screen
+- [ ] Before a native camera/location/notification permission prompt fires, the UI explains why first — a cold OS prompt with no context gets reflexively denied
 - [ ] CORS restricted to known origins — never `*` in production
 - [ ] HTTPS enforced everywhere, no mixed content
 
@@ -27,6 +29,7 @@ For any production-facing feature in any project, apply beyond `ui-copy-gate`:
 - [ ] Logs include a request ID or equivalent correlation id
 - [ ] Before any schema change or data migration: confirm a tested backup/restore path exists first
 - [ ] Metered external services (per-message SMS, usage-tiered APIs) have a cap or alert so a bug can't silently run up real cost
+- [ ] Sensitive actions (export, delete, admin-level change) are logged with who/when — an audit trail, not just the action happening silently
 
 **Mobile release** (apps shipping to Play Store)
 - [ ] Signing keystore backed up somewhere durable — losing it means that app listing can never be updated again, ever

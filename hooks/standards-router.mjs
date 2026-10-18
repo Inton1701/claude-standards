@@ -9,6 +9,7 @@ const RULES = [
   { re: /(^|[\\/])(functions|edge-functions|api)[\\/].*\.(ts|js)$/i, skills: ['production-reliability-standard'] },
   { re: /(^|[\\/])\.github[\\/]workflows[\\/].*\.ya?ml$/i, skills: ['cicd-pipeline-standard'] },
   { re: /\.(test|spec)\.(ts|tsx|js|jsx)$/i, skills: ['quality-assurance-standard'] },
+  { re: /report|export/i, skills: ['reports-export-standard'] },
 ];
 
 let input = '';
