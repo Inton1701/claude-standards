@@ -8,7 +8,8 @@ follow across every machine and every project, not just one repo.
 - `skills/` — user-level skills (mirrors `~/.claude/skills/`). Claude Code
   checks every skill's description before acting; these fire when a prompt or
   file matches their territory (UI copy, production reliability, architecture,
-  database, CI/CD, QA, frontend engineering, performance).
+  backend architecture and design patterns, database, CI/CD, QA, frontend
+  engineering, performance).
 - `hooks/standards-router.mjs` — a `PreToolUse` hook on `Write|Edit`. Nudge
   only, never blocks: it matches the file path/extension being written against
   a small routing table and injects a reminder naming which skill(s) apply, as
