@@ -11,6 +11,15 @@ const RULES = [
   { re: /(^|[\\/])\.github[\\/]workflows[\\/].*\.ya?ml$/i, skills: ['cicd-pipeline-standard'] },
   { re: /\.(test|spec)\.(ts|tsx|js|jsx)$/i, skills: ['quality-assurance-standard'] },
   { re: /report|export/i, skills: ['reports-export-standard'] },
+  { re: /\.(ts|tsx|js|jsx|mjs|py|go|java|kt|cs|rb|php|rs|swift|dart|vue|svelte)$/i, skills: ['coding-habits-standard'] },
+  { re: /\.(tsx|jsx|vue|svelte)$/i, skills: ['frontend-architecture-standard'] },
+  { re: /(openapi|swagger|asyncapi)[^\\/]*\.(ya?ml|json)$|\.(graphql|gql|proto)$/i, skills: ['api-design-standard'] },
+  { re: /(^|[\\/])(api|routes|controllers|webhooks)[\\/]/i, skills: ['api-design-standard'] },
+  { re: /auth|login|session|password|permission|access|upload|import|secret|admin|token/i, skills: ['security-standard'] },
+  { re: /(^|[\\/])(mobile|android|ios)[\\/]|app\.(json|config\.(ts|js))$/i, skills: ['mobile-app-architecture-standard'] },
+  { re: /(^|[\\/])(ai|llm|prompts?)[\\/]|(llm|prompt|anthropic|openai|claude|gemini)[^\\/]*\.(ts|js|py|go)$/i, skills: ['ai-feature-standard'] },
+  { re: /release|rollout|feature-?flags?|runbook|alerts?\.(ya?ml|json)$/i, skills: ['release-operations-standard'] },
+  { re: /(^|[\\/])docs[\\/]adr[\\/]/i, skills: ['scalable-architecture-default'] },
 ];
 
 let input = '';
