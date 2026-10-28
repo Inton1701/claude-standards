@@ -1,60 +1,56 @@
 # claude-standards
 
-Personal Claude Code engineering standards: skills + one routing hook, meant to
-follow across every machine and every project, not just one repo.
+Personal engineering standards for Claude Code, shipped as one plugin
+(`standards-kit`) from this repo, which is also its own marketplace.
 
 ## What's here
 
-- `skills/` — user-level skills (mirrors `~/.claude/skills/`). Claude Code
-  checks every skill's description before acting; these fire when a prompt or
-  file matches their territory (UI copy, production reliability, architecture,
-  backend architecture and design patterns, API design, coding habits,
-  security, frontend architecture, mobile app architecture, AI features,
-  release and operations, database, CI/CD, QA, frontend engineering,
-  performance).
-- `hooks/standards-router.mjs` — a `PreToolUse` hook on `Write|Edit`. Nudge
-  only, never blocks: it matches the file path/extension being written against
-  a small routing table and injects a reminder naming which skill(s) apply, as
-  a safety net for prompts that didn't semantically trigger a skill on their
-  own.
+- `skills/` — the standards. Claude Code reads each skill's description before
+  acting; they fire when a prompt or file matches their territory (backend
+  architecture and design patterns, API design, coding habits, security,
+  frontend architecture, frontend engineering, mobile app architecture, AI
+  features, release and operations, architecture default, database, CI/CD, QA,
+  performance, reports/export, UI copy). As plugin skills they are named
+  `standards-kit:<folder>`.
+- `skills/enforce-standards/` — turns the standards into checks in a repo
+  (lint rules, import boundaries, API contract checks, security scans) with a
+  baseline of existing breaks that only shrinks. `kit.md` maps each standard
+  to a tool per language and has ESLint and CI templates.
+- `hooks/standards-router.mjs` + `hooks/hooks.json` — a `PreToolUse` hook on
+  `Write|Edit`. Nudge only, never blocks: it matches the file path being
+  written against a routing table and names the skills that apply.
+- `.claude-plugin/` — `plugin.json` (the plugin) and `marketplace.json` (this
+  repo as a marketplace).
 
-## Setting up a new machine
+## Install on a machine
 
-1. Clone this repo.
-2. Copy each folder under `skills/` into `~/.claude/skills/`.
-3. Copy `hooks/standards-router.mjs` into `~/.claude/hooks/standards-router.mjs`.
-4. Merge this into `~/.claude/settings.json` (keep whatever else is already
-   there under `hooks` — add `PreToolUse` alongside it, don't replace):
+Needs `node` on PATH and git access to this private repo (`gh auth login`,
+then `gh auth setup-git`, with the `Inton1701` account active).
 
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"<path to node.exe or 'node'>\" \"<path to standards-router.mjs>\"",
-            "timeout": 5,
-            "statusMessage": "Checking engineering standards..."
-          }
-        ]
-      }
-    ]
-  }
-}
+```
+/plugin marketplace add Inton1701/claude-standards
+/plugin install standards-kit@claude-standards
 ```
 
-On Windows, point `command` at an absolute `node.exe` path if `node` isn't
-reliably on PATH for the hook runner's environment; on macOS/Linux `"node"` is
-usually enough.
+Then `/plugin` → Marketplaces → `claude-standards` → enable auto-update, so
+every push reaches the machine. Manual update:
 
-5. Restart Claude Code (or open `/hooks` once) so the new settings are picked
-   up.
+```
+claude plugin marketplace update claude-standards
+claude plugin update standards-kit@claude-standards
+```
 
-## Updating a standard
+No `version` is set on purpose: each commit counts as a new version.
 
-Edit the file under `skills/<name>/SKILL.md` here, push, then copy the updated
-file into `~/.claude/skills/<name>/SKILL.md` on each machine (or symlink the
-folder instead of copying, if your OS supports it, so a pull is enough).
+**Codex** does not read Claude plugins. Copy the skill folders into
+`~/.agents/skills/` for Codex.
+
+## Changing a standard
+
+Edit `skills/<name>/SKILL.md`, check it (`claude plugin validate .`), commit,
+push. Machines with auto-update pick it up; others run the update commands
+above. Test locally without installing: `claude --plugin-dir .` then
+`/reload-plugins`.
+
+Standards use general terms only — no project names or project domain words,
+except inside a labelled scenario.

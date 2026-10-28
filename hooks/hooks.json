@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/standards-router.mjs"],
+            "timeout": 5,
+            "statusMessage": "Checking engineering standards..."
+          }
+        ]
+      }
+    ]
+  }
+}

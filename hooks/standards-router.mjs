@@ -35,7 +35,8 @@ process.stdin.on('end', () => {
       }
     }
     if (matched.size > 0) {
-      const list = [...matched].join(', ');
+      // Skills from the plugin are named <plugin>:<skill>.
+      const list = [...matched].map((s) => `standards-kit:${s}`).join(', ');
       process.stdout.write(JSON.stringify({
         hookSpecificOutput: {
           hookEventName: 'PreToolUse',

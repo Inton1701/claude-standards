@@ -1,0 +1,5 @@
+{
+  "name": "standards-kit",
+  "description": "Engineering standards as skills (backend, API, coding habits, security, frontend, mobile, AI, release, database, CI/CD, QA, performance, reports, UI copy) plus a Write/Edit router hook and a per-repo enforcement kit",
+  "author": { "name": "Inton1701" }
+}

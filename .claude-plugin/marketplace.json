@@ -1,0 +1,14 @@
+{
+  "name": "claude-standards",
+  "owner": {
+    "name": "Inton1701"
+  },
+  "description": "Personal engineering standards for Claude Code",
+  "plugins": [
+    {
+      "name": "standards-kit",
+      "source": "./",
+      "description": "Engineering standards as skills plus a Write/Edit router hook and a per-repo enforcement kit"
+    }
+  ]
+}

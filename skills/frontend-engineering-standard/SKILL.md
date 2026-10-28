@@ -3,10 +3,10 @@ name: frontend-engineering-standard
 description: Use when building or editing an interactive component, form, upload flow, or overlay (modal/dropdown/tooltip) — checks state-sync bugs (stale data, race conditions, concurrent edits), missing feedback (toasts, confirms, retry), form completeness (autofocus, enter-submit, unsaved-changes warning), design security (DOM-hidden secrets, XSS, client-only auth), file-upload validation, element positioning/z-index issues, button/element placement that follows familiar app conventions, and strict use of the project's UI color palette.
 ---
 
-Engineering-level frontend bugs, separate from copy/visual rules (`ui-copy-gate`) and general style consistency.
+Engineering-level frontend bugs, separate from copy/visual rules (`ui-copy-gate`) and general style consistency. How the code is organized (feature folders, where state lives, API client, error boundaries) is in `frontend-architecture-standard`.
 
 **State/async**
-- [ ] After create/update/delete succeeds, the list/view showing that data refetches or updates optimistically — never left stale
+- [ ] After create/update/delete succeeds, every view showing that data refetches (invalidate the server-state cache) or updates optimistically — never left stale
 - [ ] A slow request that resolves after the user navigated away or changed input is discarded, not applied (abort or request-id guard against race conditions)
 - [ ] If a record changed since it was loaded, warn before overwrite instead of silently last-write-wins
 - [ ] UI primitives (button/input/card) defined once and reused — never rebuilt slightly differently per page
@@ -55,14 +55,14 @@ Engineering-level frontend bugs, separate from copy/visual rules (`ui-copy-gate`
 - [ ] No crowded button rows: at most 2 buttons in a dialog footer or action group. Never 3+ choices as buttons ("Save / Don't save / Cancel"). Extra actions go under a ⋮ / "More" menu. When the user must pick 1 of 3+ options, show them as a list or radio choices with one Continue button.
 - [ ] Dialog/modal footer: buttons right-aligned, primary on the far right, Cancel just left of it (Google Material, macOS, iOS, GitHub, Stripe). Same order in every dialog.
 - [ ] Modal close: X top-right, plus Escape key and a click on the backdrop (unless the form has unsaved input).
-- [ ] Destructive button (Delete/Remove) is red and labelled with the action ("Delete class", not "OK"). Focus starts on Cancel, not on the destructive button. Placed away from the primary button, never right next to Save.
-- [ ] Page header: title on the left, page-level primary action ("New exam", "Add student") on the top right (GitHub "New", Stripe, Notion). Account/avatar menu at the far top right (Google, GitHub).
+- [ ] Destructive button (Delete/Remove) is red and labelled with the action ("Delete project", not "OK"). Focus starts on Cancel, not on the destructive button. Placed away from the primary button, never right next to Save.
+- [ ] Page header: title on the left, page-level primary action ("New project", "Add member") on the top right (GitHub "New", Stripe, Notion). Account/avatar menu at the far top right (Google, GitHub).
 - [ ] Page forms: Save/Submit at the bottom, aligned with the fields' left edge, Cancel beside it (Google Account, GitHub settings). Long forms keep a sticky footer bar so Save is always in view.
 - [ ] Step-by-step flows (wizard): Back on the left, Next/Finish on the right, with step progress at the top (installers, Google Forms, checkout).
 - [ ] Lists/tables: row actions at the right end of the row. One or two common ones as icons, the rest under a ⋮ menu (Gmail, Google Drive). Selecting rows shows a bulk action bar above the list (Gmail).
 - [ ] Search box at the top of the list it filters, with filters/sort right beside it. Never in a separate panel.
 - [ ] Mobile: main action within thumb reach. A full-width button at the bottom, or a floating + button bottom-right for "create" (Gmail, WhatsApp). Checkout/confirm uses a sticky bottom bar (Shopee, Grab). Back is top-left; sheet "Done" is top-right (iOS).
-- [ ] Mobile main navigation: bottom tab bar with 3–5 items, icon plus label (Instagram, Shopee, GCash). Never icon-only.
+- [ ] Mobile main navigation: bottom tab bar with 3–5 items, icon plus label (Instagram, Spotify, YouTube). Never icon-only.
 - [ ] Tap targets at least 44×44 px (Apple) / 48×48 dp (Android), with at least 8 px gap between them.
 - [ ] Icon-only buttons only for universal icons (search, close, back, more ⋮, settings gear). Anything else gets a text label or at least a tooltip.
 - [ ] Same action = same spot on every screen. If Save is bottom-right on one page, it is bottom-right everywhere.
