@@ -34,7 +34,7 @@ say so to the owner, don't silently skip or silently rebuild.
 - [ ] One folder per feature module; inside it, transport (route/controller) → service → repository
 - [ ] Route/controller only: parse, validate, call service, map result to response. No SQL, no vendor calls, no business rules
 - [ ] Service holds business rules; knows nothing about HTTP or the database driver
-- [ ] Repository per entity/aggregate holds all data access; methods named for business needs (`listByExam`), no generic base repository, no rules inside; returns domain types, not raw rows
+- [ ] Repository per entity/aggregate holds all data access; methods named for business needs (`listByCustomer`), no generic base repository, no rules inside; returns domain types, not raw rows
 - [ ] Modules talk only through each other's public service interface — never import another module's repository or internals
 - [ ] Request/response DTOs separate from domain types and DB rows; map at the edges
 - [ ] Shared objects (DB pool, config, logger, vendor clients) created once in one composition root at startup and passed in. No global `getInstance()`, no hidden module-level state that business code reaches for

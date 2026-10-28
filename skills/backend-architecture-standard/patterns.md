@@ -23,8 +23,8 @@ Language-neutral. Pseudo-code only to show shape. Each entry: what, use when, sk
 
 - **What:** all reads/writes for one entity or aggregate behind one module, methods named by need.
   ```
-  examResults.upsertBatch(examId, rows, tx)
-  examResults.listByExam(examId, cursor, limit)
+  orderLines.upsertBatch(orderId, rows, tx)
+  orderLines.listByOrder(orderId, cursor, limit)
   ```
 - **Use when:** any persistent data. **Skip when:** throwaway script.
 - **Rule:** no business rules inside; return domain types; accept a transaction handle.
@@ -43,7 +43,7 @@ Language-neutral. Pseudo-code only to show shape. Each entry: what, use when, sk
   adapter implementing it.
   ```
   interface PaymentProvider { createCheckout(order); refund(ref, amount); parseWebhook(raw) -> PaymentEvent }
-  providers = { stripe: StripeProvider(cfg), paymongo: PayMongoProvider(cfg) }
+  providers = { stripe: StripeProvider(cfg), paypal: PayPalProvider(cfg) }
   ```
 - **Use when:** any outside vendor or service, even with one vendor (vendors change; tests need a fake).
 - **Rule:** only the adapter imports the SDK; own types for money, status, events; DB stores
@@ -62,10 +62,10 @@ Language-neutral. Pseudo-code only to show shape. Each entry: what, use when, sk
 
 - **What:** interchangeable algorithms behind one shape, picked at runtime.
   ```
-  scoreRules = { whole: scoreWhole, partial: scorePartial }
-  score = scoreRules[exam.mode](answers, key)
+  shippingRules = { standard: shipStandard, express: shipExpress }
+  cost = shippingRules[order.shippingMode](order)
   ```
-- **Use when:** same branch-on-type in 2+ places, or 3+ cases and growing (scoring, export format,
+- **Use when:** same branch-on-type in 2+ places, or 3+ cases and growing (shipping, export format,
   pricing, notification channel). **Skip when:** two cases that will not grow.
 - **Rule:** a map/table of functions is enough unless a strategy carries its own state or
   dependencies; make the compiler/linter reject a missing case where the language allows.
@@ -85,7 +85,7 @@ Language-neutral. Pseudo-code only to show shape. Each entry: what, use when, sk
 
 - **Use when:** many optional parts, cross-field validation, immutable result, or the same steps
   producing different outputs (report as PDF / XLSX / HTML). Always for test data
-  (`anExam(mode: partial)` with valid defaults).
+  (`anOrder(status: paid)` with valid defaults).
 - **Skip when:** a few required fields; the language already has named/default parameters; a
   library already provides a builder (query, document) — use it, never build SQL from strings.
 
@@ -121,7 +121,7 @@ Language-neutral. Pseudo-code only to show shape. Each entry: what, use when, sk
 
 - **What:** client sends a unique key per logical action; server stores key + result; a repeat
   returns the stored result without repeating the effect. Natural unique keys work too
-  (`UNIQUE(exam_id, student_id)`, provider event id).
+  (`UNIQUE(order_id, line_no)`, provider event id).
 - **Use when:** payments, sends, batch uploads, any retried request, webhook handlers.
 
 ## Queue-based load leveling
