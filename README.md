@@ -32,8 +32,11 @@ then `gh auth setup-git`, with the `Inton1701` account active).
 /plugin install standards-kit@claude-standards
 ```
 
-Then `/plugin` → Marketplaces → `claude-standards` → enable auto-update, so
-every push reaches the machine. Manual update:
+Then turn on auto-update, so every push reaches the machine: add
+`"autoUpdate": true` to the `claude-standards` entry under
+`extraKnownMarketplaces` in `~/.claude/settings.json` (or `/plugin` →
+Marketplaces → `claude-standards` → Enable auto-update). Claude Code checks a
+few minutes after the first message of a session. Manual update:
 
 ```
 claude plugin marketplace update claude-standards
