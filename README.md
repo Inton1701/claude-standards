@@ -30,6 +30,12 @@ Personal engineering standards for Claude Code, shipped as one plugin
   text, emoji headings, marketing filler words). Checks only the text being
   written; `slop-ok` in the content lets it through. Test:
   `node hooks/slop-check.test.mjs`.
+- `hooks/session-board.mjs` — lets several Claude sessions on one machine
+  see each other. Each session writes its task and edited files to
+  `~/.claude/session-board/`; a new session in the same repo is told what the
+  others are doing. The first edit of a file another live session touched in
+  the last 30 min is blocked once, so Claude asks that session (ListAgents +
+  SendMessage) before changing it. Test: `node hooks/session-board.test.mjs`.
 - `.claude-plugin/` — `plugin.json` (the plugin) and `marketplace.json` (this
   repo as a marketplace).
 
