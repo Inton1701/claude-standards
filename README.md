@@ -10,8 +10,14 @@ Personal engineering standards for Claude Code, shipped as one plugin
   architecture and design patterns, API design, coding habits, security,
   frontend architecture, frontend engineering, mobile app architecture, AI
   features, release and operations, architecture default, database, CI/CD, QA,
-  performance, reports/export, UI copy). As plugin skills they are named
-  `standards-kit:<folder>`.
+  performance, reports/export, UI copy, visual design). As plugin skills they
+  are named `standards-kit:<folder>`. `skills/visual-design-standard/design-template.md`
+  is the starting point for a repo's `DESIGN.md`.
+- `agents/red-team-auditor.md` — a subagent (`standards-kit:red-team-auditor`)
+  that reviews a repo, diff, or plan as an attacker would: common OWASP issues
+  and advanced ones (token confusion, races, SSRF, business logic, webhooks,
+  AI prompt injection, CI supply chain). Reports only findings with a shown
+  attack path. Never touches production or hosts it wasn't given.
 - `skills/enforce-standards/` — turns the standards into checks in a repo
   (lint rules, import boundaries, API contract checks, security scans) with a
   baseline of existing breaks that only shrinks. `kit.md` maps each standard
@@ -19,6 +25,11 @@ Personal engineering standards for Claude Code, shipped as one plugin
 - `hooks/standards-router.mjs` + `hooks/hooks.json` — a `PreToolUse` hook on
   `Write|Edit`. Nudge only, never blocks: it matches the file path being
   written against a routing table and names the skills that apply.
+- `hooks/slop-check.mjs` — a second `PreToolUse` hook that **blocks** new UI
+  and Markdown content matching AI-slop patterns (purple gradients, gradient
+  text, emoji headings, marketing filler words). Checks only the text being
+  written; `slop-ok` in the content lets it through. Test:
+  `node hooks/slop-check.test.mjs`.
 - `.claude-plugin/` — `plugin.json` (the plugin) and `marketplace.json` (this
   repo as a marketplace).
 

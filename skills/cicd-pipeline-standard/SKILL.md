@@ -1,6 +1,6 @@
 ---
 name: cicd-pipeline-standard
-description: Use when setting up or reviewing a deploy pipeline or CI configuration — checks the minimum gate: lint/typecheck/test/build, dependency and secret scanning, staging before production, and a rollback path.
+description: Use when setting up or reviewing a deploy pipeline or CI configuration — checks the minimum gate of lint/typecheck/test/build, dependency and secret scanning, staging before production, and a rollback path.
 ---
 
 For any project with a production deploy, on any project:

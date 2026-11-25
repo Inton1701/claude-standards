@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "Write|Edit|MultiEdit",
         "hooks": [
           {
             "type": "command",
@@ -10,6 +10,13 @@
             "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/standards-router.mjs"],
             "timeout": 5,
             "statusMessage": "Checking engineering standards..."
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/slop-check.mjs"],
+            "timeout": 5,
+            "statusMessage": "Checking for AI slop..."
           }
         ]
       }

@@ -62,7 +62,7 @@ and the privacy law that applies where the product runs (e.g. GDPR, CCPA, nation
 - [ ] Alerts on spikes in failed logins, 403/404 sweeps, rate-limit hits
 - [ ] Exceptions never fail open: a failed check denies. No stack traces or internals to clients
 
-**Before shipping a feature** — answer in the PR: who can call this? what if they're malicious? what data can leak? what can be abused for cost? Scans in CI: code scanning, dependency scan, secret scan. External test before big launches.
+**Before shipping a feature** — answer in the PR: who can call this? what if they're malicious? what data can leak? what can be abused for cost? Scans in CI: code scanning, dependency scan, secret scan. Run the `standards-kit:red-team-auditor` agent on the diff (and on the local/staging app, if one is running) before shipping auth, uploads, payments, admin, import/export, or AI features; fix every CRITICAL/HIGH first. External test before big launches.
 
 ## Rationalizations
 

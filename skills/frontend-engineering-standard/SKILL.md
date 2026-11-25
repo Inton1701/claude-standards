@@ -76,6 +76,8 @@ Engineering-level frontend bugs, separate from copy/visual rules (`ui-copy-gate`
 - [ ] Dark mode (if the app has one) uses the palette's dark values, checked on every changed screen.
 - [ ] Need a color the palette doesn't have? Stop and ask. Never add one silently.
 
+**Look of the screen** (type, spacing, layout, the generic AI look, screenshot before done): `visual-design-standard`.
+
 **Why:** most frontend time loss is state-sync and layout-collision bugs, not copy/visual issues (those are already gated separately). Security/upload items close holes that are easy to miss because they look fine visually while being wrong underneath. Placement copies well-known apps so users find actions without being taught.
 
 **How to apply:** check this list when building/editing any interactive component, form, upload flow, or overlay (modal/dropdown/tooltip), on any project.

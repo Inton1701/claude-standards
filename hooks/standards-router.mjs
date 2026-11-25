@@ -19,7 +19,8 @@ const RULES = [
   { re: /(^|[\\/])(mobile|android|ios)[\\/]|app\.(json|config\.(ts|js))$/i, skills: ['mobile-app-architecture-standard'] },
   { re: /(^|[\\/])(ai|llm|prompts?)[\\/]|(llm|prompt|anthropic|openai|claude|gemini)[^\\/]*\.(ts|js|py|go)$/i, skills: ['ai-feature-standard'] },
   { re: /release|rollout|feature-?flags?|runbook|alerts?\.(ya?ml|json)$/i, skills: ['release-operations-standard'] },
-  { re: /(^|[\\/])docs[\\/]adr[\\/]/i, skills: ['scalable-architecture-default'] },
+  { re: /(^|[\\/])(docs[\\/](adr|design|architecture)|\.planning)[\\/]|(ARCHITECTURE|PLAN|SPEC|DESIGN-DOC)\.md$/i, skills: ['scalable-architecture-default'] },
+  { re: /\.(tsx|jsx|vue|svelte|html?|css|scss|astro)$/i, skills: ['visual-design-standard'] },
 ];
 
 let input = '';
