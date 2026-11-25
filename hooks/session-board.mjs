@@ -41,6 +41,20 @@ function peers(me, now) {
     .filter((e) => e && e.session_id !== me.session_id && e.repo === me.repo && now - e.updated < LIVE_MS);
 }
 
+// ponytail: regex guess at files a shell command writes (>, >>, tee, sed -i, cp/mv dest, rm).
+// Misses writes made inside scripts; good enough to catch the common ones.
+export function bashTargets(cmd, cwd) {
+  if (!cmd) return [];
+  const out = new Set();
+  const add = (p) => { if (p && !/^(\/dev\/|&|\$)/.test(p)) out.add(path.resolve(cwd || '.', p.replace(/^['"]|['"]$/g, ''))); };
+  for (const m of cmd.matchAll(/(?:^|[^0-9&<])>{1,2}\s*([^\s;&|<>]+)/g)) add(m[1]);
+  for (const m of cmd.matchAll(/\btee\s+(?:-a\s+)?([^\s;&|<>]+)/g)) add(m[1]);
+  for (const m of cmd.matchAll(/\bsed\s+-i\S*\s+(?:'[^']*'|"[^"]*"|\S+)\s+([^\s;&|<>]+)/g)) add(m[1]);
+  for (const m of cmd.matchAll(/\b(?:cp|mv)\s+(?:-\S+\s+)*\S+\s+([^\s;&|<>]+)/g)) add(m[1]);
+  for (const m of cmd.matchAll(/\brm\s+(?:-\S+\s+)*([^\s;&|<>]+)/g)) add(m[1]);
+  return [...out];
+}
+
 const ago = (now, t) => `${Math.max(1, Math.round((now - t) / 60000))} min ago`;
 const describe = (now, p) => {
   const files = Object.values(p.files || {}).filter(([t]) => now - t < CLAIM_MS).map(([, shown]) => path.basename(shown));
@@ -80,21 +94,24 @@ export function handle(input, now = Date.now()) {
 
   if (ev === 'PreToolUse') {
     const t = input.tool_input || {};
-    if (!t.file_path) { save(me); return { code: 0 }; }
-    const f = norm(t.file_path);
-    const owner = ps.find((p) => p.files && now - (p.files[f]?.[0] || 0) < CLAIM_MS);
-    me.files[f] = [now, t.file_path];
-    if (owner && !me.warned[f]) {
-      me.warned[f] = now;
-      save(me);
-      return {
-        code: 2,
-        stderr:
-          `session-board: ${path.basename(t.file_path)} was edited ${ago(now, owner.files[f][0])} by another session in this repo ` +
-          `(its task: "${owner.task || 'unknown'}"). Before changing it: ListAgents, then SendMessage that session ` +
-          `with what you want to change and why, and ask if it is safe. Wait for the answer and tell the user. ` +
-          `If it says safe (or no session answers), retry the edit; it will go through.\n`,
-      };
+    const targets = t.file_path ? [t.file_path] : bashTargets(t.command, input.cwd);
+    for (const target of targets) {
+      const f = norm(target);
+      const owner = ps.find((p) => p.files && now - (p.files[f]?.[0] || 0) < CLAIM_MS);
+      me.files[f] = [now, target];
+      if (owner && !me.warned[f]) {
+        me.warned[f] = now;
+        save(me);
+        return {
+          code: 2,
+          stderr:
+            `session-board: ${path.basename(target)} was edited ${ago(now, owner.files[f][0])} by another session in this repo ` +
+            `(its task: "${owner.task || 'unknown'}"). Before changing it: ListAgents, then SendMessage that session ` +
+            `with what you want to change and why, and ask if it is safe. Do not edit until it answers ` +
+            `(a busy session reads messages only between its steps). Safe → retry; it will go through. ` +
+            `Wait/no → tell the user. No answer after a few minutes → ask the user, do not just go ahead.\n`,
+        };
+      }
     }
     save(me);
     return { code: 0 };

@@ -37,6 +37,14 @@ assert.equal(blocked.code, 2);
 assert.match(blocked.stderr, /SendMessage/);
 assert.equal(handle(ev('B', 'PreToolUse', { tool_input: { file_path: path.join(repo, 'src/Modal.tsx') } }), t0 + 95_000).code, 0);
 
+// Shell writes count too: A appends via Bash, then B's Edit of that file is blocked once.
+const { bashTargets } = await import('./session-board.mjs');
+assert.deepEqual(bashTargets("echo hi >> notes.txt && tail -n 2 notes.txt", repo), [path.resolve(repo, 'notes.txt')]);
+assert.deepEqual(bashTargets("sed -i 's/a/b/' src/x.ts", repo), [path.resolve(repo, 'src/x.ts')]);
+assert.deepEqual(bashTargets("ls 2>&1 | grep x > /dev/null", repo), []);
+handle(ev('A', 'PreToolUse', { tool_input: { command: "echo 'edited by A' >> notes.txt" } }), t0 + 96_000);
+assert.equal(handle(ev('B', 'PreToolUse', { tool_input: { file_path: path.join(repo, 'notes.txt') } }), t0 + 97_000).code, 2);
+
 // A session in another repo never sees them.
 assert.equal(handle(ev('C', 'SessionStart', {}, other), t0 + 100_000).stdout, undefined);
 
