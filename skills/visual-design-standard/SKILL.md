@@ -6,7 +6,8 @@ description: Use when building or restyling any page, screen, component, landing
 # Visual design standard
 
 UI behaviour, placement, and palette rules live in `frontend-engineering-standard`; labels and copy in
-`ui-copy-gate`. This skill covers how it looks: type, spacing, layout, density, and the generic
+`ui-copy-gate`; the order of work for a new screen (brief, wireframe, variants, screen budget) in
+`ux-process-standard`. This skill covers how it looks: type, spacing, layout, density, and the generic
 "AI default" look.
 
 ## Required
@@ -34,6 +35,8 @@ UI behaviour, placement, and palette rules live in `frontend-engineering-standar
 
 **Restraint**
 - [ ] One primary action per view. Everything else secondary or tertiary.
+- [ ] Colour 60:30:10: 60% base background, 30% structure (surfaces, borders, text), 10% one accent
+      for the main action, current item and focus. Never a second accent to make something "pop".
 - [ ] One radius and one shadow level per element type, from tokens. Flat by default; shadow only on
       things that float (menus, dialogs, toasts).
 - [ ] Icons only where they speed up scanning (nav, actions, status). Never decorative icons beside

@@ -1,5 +1,7 @@
 {
   "name": "standards-kit",
-  "description": "Engineering standards as skills (backend, API, coding habits, security, frontend, mobile, AI, release, database, CI/CD, QA, performance, reports, UI copy, visual design), a red-team security agent, a Write/Edit router hook, an anti-slop blocking hook, and a per-repo enforcement kit",
-  "author": { "name": "Inton1701" }
+  "description": "Engineering standards as skills (backend, API, coding habits, security, frontend, mobile, AI, release, database, CI/CD, QA, performance, reports, UI copy, visual design, UX process), a team-lead router with read-only reviewer agents (UX, UI consistency, API, DB, architecture, red team), an opt-in stop gate, a Write/Edit router hook, an anti-slop blocking hook, and a per-repo enforcement kit",
+  "author": {
+    "name": "Inton1701"
+  }
 }

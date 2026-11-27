@@ -36,6 +36,25 @@ Personal engineering standards for Claude Code, shipped as one plugin
   others are doing. The first edit of a file another live session touched in
   the last 30 min is blocked once, so Claude asks that session (ListAgents +
   SendMessage) before changing it. Test: `node hooks/session-board.test.mjs`.
+- `skills/ux-process-standard/` — order of work for a new screen: UX brief
+  (`brief-template.md`), a familiar reference layout, a wireframe and 3 variants
+  under `/mocks/<feature>/` for the owner to combine, then build. Screen budget
+  (a choice group counts as one control, raising it needs the owner), 60:30:10
+  colour, UI anti-patterns, and `growth-psychology.md` (20 principles, honest
+  use only, dark patterns banned). `templates/` has the budget check, UI lint
+  and `/mocks` page to copy into a repo.
+- `skills/team-lead/` + `hooks/team-router.mjs` — on each prompt the router
+  sizes the task (S silent, M build then review, L brief or design doc and the
+  owner's OK first) and names the reviewers that fit. Test:
+  `node hooks/team-router.test.mjs`.
+- `agents/` reviewers, read-only, Sonnet: `ux-reviewer` (top tasks, crowding,
+  the 20 design laws, psychology rules), `ui-consistency`, `api-backend-reviewer`,
+  `db-reviewer`, `architecture-critic`.
+- `hooks/stop-gate.mjs` — opt-in per repo with `.claude/stop-gate.json`
+  (optional `{"scripts": ["typecheck","lint","test"]}`). At Stop it runs those
+  scripts in every package with changed files and blocks the stop while one
+  fails; a second stop in a row is let through with a warning. Test:
+  `node hooks/stop-gate.test.mjs`.
 - `.claude-plugin/` — `plugin.json` (the plugin) and `marketplace.json` (this
   repo as a marketplace).
 

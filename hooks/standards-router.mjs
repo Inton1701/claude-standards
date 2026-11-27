@@ -21,6 +21,7 @@ const RULES = [
   { re: /release|rollout|feature-?flags?|runbook|alerts?\.(ya?ml|json)$/i, skills: ['release-operations-standard'] },
   { re: /(^|[\\/])(docs[\\/](adr|design|architecture)|\.planning)[\\/]|(ARCHITECTURE|PLAN|SPEC|DESIGN-DOC)\.md$/i, skills: ['scalable-architecture-default'] },
   { re: /\.(tsx|jsx|vue|svelte|html?|css|scss|astro)$/i, skills: ['visual-design-standard'] },
+  { re: /(^|[\\/])(docs[\\/]ux|mocks)[\\/]|(onboarding|pricing|paywall|billing|upgrade|referral|notification|streak)[^\\/]*\.(tsx|jsx|vue|svelte|ts|js)$/i, skills: ['ux-process-standard'] },
 ];
 
 let input = '';
