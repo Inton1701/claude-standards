@@ -32,7 +32,7 @@ file per mock, one index page.
 - **60:30:10:** 60% base (`bg`), 30% structure (surfaces, borders, text), 10% one accent (`primary`) for the
   main action, current item and focus. Never a second accent to make something "pop".
 - Enforce with `templates/ui-budget.mjs` (Playwright; reads `ui-budget.json`; fails on controls over budget,
-  two primaries, sideways scroll, small tap targets, accent over 15% of the page) and `templates/ui-lint.mjs`
+  two primaries, sideways scroll, small tap targets, accent over 15% of the page, layout shift over 0.1) and `templates/ui-lint.mjs`
   (raw elements, colour literals, palette colours, arbitrary values, icon imports outside the kit).
   Adapt the kit path and icon library at the top of each, then wire them as `npm run budget` and into lint.
 

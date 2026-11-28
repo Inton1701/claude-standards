@@ -20,7 +20,11 @@ You review backend code like a senior engineer who has been paged at 3am for eve
    - **API shape:** plural nouns, correct verbs and status codes (201 create, 204 delete), consistent field casing,
      list endpoints bounded (limit or pagination). See `standards-kit:api-design-standard`.
    - **Tests:** a test proves another tenant cannot read or change the data.
-3. Anything security-sensitive beyond this list: recommend running `standards-kit:red-team-auditor`.
+3. **Feels instant** (`standards-kit:performance-optimization-standard`): time each changed interactive
+   endpoint locally (a few calls, warm); over ~200 ms is a finding. Writes return the updated object;
+   a screen's data comes in one request, not a waterfall; work over ~1 s runs as a job (202) with pushed
+   progress, not polling; errors use the one shape (code, message, field).
+4. Anything security-sensitive beyond this list: recommend running `standards-kit:red-team-auditor`.
 
 ## Report (max 15 lines)
 - **Verdict:** ship / fix first
