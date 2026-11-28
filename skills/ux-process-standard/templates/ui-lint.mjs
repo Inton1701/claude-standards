@@ -5,6 +5,7 @@
 //                                        use the DESIGN.md tokens (bg-primary, text-danger, ...)
 //   Tailwind arbitrary values (w-[13px]) use the spacing scale
 //   icon imports (lucide-react)          use the registry in components/ui/icons.ts
+//   transition-all, animating left/top/width/margin   animate transform and opacity (height is fine: expand/collapse)
 // Escape hatch for a real exception: put `ui-lint-ok: <reason>` on the same line.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,6 +18,11 @@ const RULES = [
   [new RegExp(`\\b(bg|text|border|ring|fill|stroke|from|to|via)-(${PALETTE})(-\\d{2,3})?\\b`), (m) => `palette colour "${m[0]}": use a DESIGN.md token`],
   [/\b[a-z-]+-\[[^\]]+\]/, (m) => `arbitrary value "${m[0]}": use the spacing/type scale`],
   [/from ['"]lucide-react['"]/, () => 'icon import: use icons from components/ui/icons.ts'],
+  // Motion: animate transform and opacity only (layout properties re-layout every frame and stutter).
+  // Height is allowed: expand/collapse to height auto is the one layout animation worth its cost.
+  [/\btransition-all\b/, () => 'transition-all: name what moves (transition-transform, transition-opacity, transition-colors)'],
+  [/transition(-property)?\s*:\s*['"]?[^;'"]*\b(left|top|right|bottom|width|margin)\b/, (m) => `animating ${m[2]}: animate transform (translate/scale) instead`],
+  [/animate=\{\{[^}]*\b(left|top|right|bottom|width)\s*:/, (m) => `animating ${m[1]}: animate x/y/scale instead`],
 ];
 
 export function lintText(text) {

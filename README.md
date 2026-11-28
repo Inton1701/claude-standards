@@ -11,7 +11,10 @@ Personal engineering standards for Claude Code, shipped as one plugin
   frontend architecture, frontend engineering, mobile app architecture, AI
   features, release and operations, architecture default, database, CI/CD, QA,
   performance, reports/export, UI copy, visual design). As plugin skills they
-  are named `standards-kit:<folder>`. `skills/visual-design-standard/design-template.md`
+  are named `standards-kit:<folder>`. `skills/visual-design-standard/motion.md` has the
+  motion rules (press scale, enter from 0.97, error shake, directional slides, height auto,
+  transform not left, instant theme switch, tooltip skip delay, velocity springs, rubber
+  banding). `skills/visual-design-standard/design-template.md`
   is the starting point for a repo's `DESIGN.md`.
 - `agents/red-team-auditor.md` — a subagent (`standards-kit:red-team-auditor`)
   that reviews a repo, diff, or plan as an attacker would: common OWASP issues

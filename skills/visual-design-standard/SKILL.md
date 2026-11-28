@@ -43,6 +43,14 @@ UI behaviour, placement, and palette rules live in `frontend-engineering-standar
       every heading or label.
 - [ ] Every visual element answers "what does this help the user do?" No answer → remove it.
 
+**Motion** (full rules and values: `motion.md` in this folder)
+- [ ] Animate only transform and opacity (height for expand/collapse); 150-250 ms, ease-out in, faster ease-in out.
+- [ ] Pressables shrink to 0.97 when pressed; popovers and dialogs enter from 0.97, never from 0.
+- [ ] Failed submit: one short shake next to an inline message. Slides follow direction (forward right, back left).
+- [ ] Theme switch is instant; tooltips skip their delay after the first; gesture releases use springs
+      with the finger's velocity and rubber-band at edges.
+- [ ] `prefers-reduced-motion` respected: no movement, keep a short fade.
+
 **Never (the AI default look)**
 - [ ] Purple/indigo/blue gradients, gradient text, glassmorphism/backdrop blur on content
 - [ ] Emoji in headings, buttons, or nav
