@@ -48,16 +48,28 @@ Personal engineering standards for Claude Code, shipped as one plugin
   and `/mocks` page to copy into a repo.
 - `skills/team-lead/` + `hooks/team-router.mjs` — on each prompt the router
   sizes the task (S silent, M build then review, L brief or design doc and the
-  owner's OK first) and names the reviewers that fit. Test:
-  `node hooks/team-router.test.mjs`.
+  owner's OK first), names the reviewers that fit, and adds a `Load:` list of
+  skills (backend, UI, DB, debugging). Discussion (a `?`, plan, spec, rule,
+  skill, CLAUDE.md) stays silent. The skill holds the build flow: brief and
+  report formats, one builder per feature, stuck rule, fast checks, cleanup.
+  Test: `node hooks/team-router.test.mjs`.
 - `agents/` reviewers, read-only, Sonnet: `ux-reviewer` (top tasks, crowding,
   the 20 design laws, psychology rules), `ui-consistency`, `api-backend-reviewer`,
   `db-reviewer`, `architecture-critic`.
 - `hooks/stop-gate.mjs` — opt-in per repo with `.claude/stop-gate.json`
   (optional `{"scripts": ["typecheck","lint","test"]}`). At Stop it runs those
   scripts in every package with changed files and blocks the stop while one
-  fails; a second stop in a row is let through with a warning. Test:
-  `node hooks/stop-gate.test.mjs`.
+  fails; a second stop in a row is let through with a warning.
+  Project page (every repo, no opt-in): at SessionStart it prints the `## Now`
+  section (max 5 lines) of the repo's Obsidian page,
+  `wiki/personal/projects/<repo>.md` under the Personal Project folder, else
+  `wiki/work/projects/<repo>.md` (vault: `OBSIDIAN_VAULT`, default
+  `C:\Users\arist\Documents\Obsidian Vault`). At Stop it blocks once per
+  session when commits were made this session and the page is older than the
+  newest. Page sections: Now, Done, Fast check, Decisions. Keys in
+  `.claude/stop-gate.json`: `"page": "wiki/.../name.md"` to point elsewhere,
+  `"progress": false` to skip. Silent with no vault or no page.
+  Test: `node hooks/stop-gate.test.mjs`.
 - `.claude-plugin/` — `plugin.json` (the plugin) and `marketplace.json` (this
   repo as a marketplace).
 
