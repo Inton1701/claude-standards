@@ -14,6 +14,7 @@ for (const p of [
   'make a plan for the team lead skill and the login page',
   'what if the stop gate nags about the project page',
   'put the worktree line in CLAUDE.md',
+  '<agent-message from="a97">[Subagent hand-back] Changed hooks/stop-gate.mjs SessionStart branch; page table index</agent-message>',
 ]) assert.equal(route(p), null, `discussion stays silent: ${p}`);
 
 const m = route('add an endpoint to archive a project');

@@ -15,8 +15,8 @@ const ROLES = [
 const BUG = /\b(bug|broken|crash(es|ed|ing)?|errors?|exceptions?|fail(s|ed|ing)?|not working|doesn'?t work|returns? [45]\d\d|regression)\b/i;
 const BIG = /\b(feature|new page|new screen|module|redesign|rewrite|architecture|system|dashboard|onboarding)\b/i;
 const SMALL = /\b(typo|rename|wording|label|copy text|bump|comment)\b/i;
-// Questions and talk about plans/rules are discussion, not build work.
-const DISCUSS = /\?|\b(should we|what if|thoughts|ideas?|plans?|specs?|rules?|skills?)\b|claude\.md/i;
+// Questions and talk about plans/rules are discussion, not build work. Messages from other agents are not owner prompts.
+const DISCUSS = /\?|\b(should we|what if|thoughts|ideas?|plans?|specs?|rules?|skills?)\b|claude\.md|<agent-message\b|\[subagent hand-back\]/i;
 
 export function route(prompt) {
   const p = String(prompt ?? '');
