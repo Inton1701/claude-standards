@@ -95,10 +95,11 @@ export function handle(input) {
     fs.mkdirSync(path.dirname(stateFile(input.session_id)), { recursive: true });
     try { fs.writeFileSync(stateFile(input.session_id), git(root, ['rev-parse', 'HEAD'])); } catch { /* no commits yet */ }
     if (!page) return { code: 0 };
-    const now = fs.existsSync(page.file) ? nowSection(fs.readFileSync(page.file, 'utf8')) : null;
-    const context = now === null
-      ? `No project page for ${path.basename(root)}; set "page" in .claude/stop-gate.json.`
-      : now && `Project page ${page.rel}, Now:\n${now}`;
+    let context = `No project page for ${path.basename(root)}; set "page" in .claude/stop-gate.json.`;
+    if (fs.existsSync(page.file)) {
+      const now = nowSection(fs.readFileSync(page.file, 'utf8'));
+      context = now && `Project page ${page.rel}, Now:\n${now}`; // empty Now: stay silent
+    }
     return context ? { code: 0, stdout: JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: context } }) } : { code: 0 };
   }
   if (input.hook_event_name !== 'Stop') return { code: 0 };
